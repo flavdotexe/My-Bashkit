@@ -1,0 +1,30 @@
+[Unit]
+Description=SSH Sentinel Prometheus Exporter
+After=tailscaled.service docker.service
+Wants=tailscaled.service
+[Service]
+Type=simple
+User=cowrie-retention
+Group=999
+Environment=SENTINEL_BIND=100.112.20.93
+ExecStart=/usr/bin/python3 /usr/local/lib/ssh-sentinel/sentinel-exporter.py
+Restart=on-failure
+RestartSec=5
+StateDirectory=sentinel-exporter
+StateDirectoryMode=0700
+RuntimeDirectory=sentinel-exporter-logs
+BindReadOnlyPaths=/var/lib/docker/volumes/ssh-sentinel_cowrie-var/_data/log/cowrie:/run/sentinel-exporter-logs
+InaccessiblePaths=/var/lib/docker /var/log/journal /run/log/journal
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+UMask=0077
+[Install]
+WantedBy=multi-user.target
