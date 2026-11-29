@@ -1,6 +1,0 @@
-[Unit]
-Description=Network Supervisor - Tailscale status
-
-[Service]
-Type=oneshot
-ExecStart=/usr/local/bin/tailscale-monitor.sh
