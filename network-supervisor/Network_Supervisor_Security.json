@@ -51,6 +51,12 @@
       "id": "row",
       "name": "Row",
       "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "bargauge",
+      "name": "Bar gauge",
+      "version": ""
     }
   ],
   "id": null,
@@ -67,7 +73,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "graphTooltip": 1,
   "refresh": "30s",
@@ -481,13 +487,786 @@
       }
     },
     {
+      "id": 800,
+      "type": "row",
+      "title": "SSH Sentinel — Threat Intelligence Honeypot",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 801,
+      "title": "Total Events",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\"})",
+          "legendFormat": "Total Events",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 802,
+      "title": "SSH Connections",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 15,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.connect\"})",
+          "legendFormat": "SSH Connections",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 803,
+      "title": "Captured Commands",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.command.input\"})",
+          "legendFormat": "Captured Commands",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "yellow"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 804,
+      "title": "Successful Logins",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.login.success\"})",
+          "legendFormat": "Successful Logins",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 805,
+      "title": "File Capture Events",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.file_download\"})",
+          "legendFormat": "File Capture Events",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 806,
+      "title": "Active Sessions",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 23,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(cowrie_active_sessions{job=\"ssh-sentinel\"})",
+          "legendFormat": "Active Sessions",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 807,
+      "title": "Event Distribution",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.command.input\"})",
+          "legendFormat": "Command input",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "B",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.connect\"})",
+          "legendFormat": "Session connect",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "C",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.closed\"})",
+          "legendFormat": "Session closed",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "D",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.client.version\"})",
+          "legendFormat": "Client version",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "E",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.client.kex\"})",
+          "legendFormat": "Client KEX",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "F",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.command.success\"})",
+          "legendFormat": "Command success",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "G",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.command.failed\"})",
+          "legendFormat": "Command failed",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "H",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.login.success\"})",
+          "legendFormat": "Login success",
+          "instant": true,
+          "range": false
+        },
+        {
+          "refId": "I",
+          "expr": "sum(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.file_download\"})",
+          "legendFormat": "File download",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "valueMode": "color"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Command input"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "yellow"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Session connect"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Session closed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Client version"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "light-blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Client KEX"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Command success"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Command failed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Login success"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "File download"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 808,
+      "title": "Historical Event Activity",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.command.input\"}[$__rate_interval]))",
+          "legendFormat": "Command input",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.connect\"}[$__rate_interval]))",
+          "legendFormat": "Session connect",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "C",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.closed\"}[$__rate_interval]))",
+          "legendFormat": "Session closed",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "D",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.client.version\"}[$__rate_interval]))",
+          "legendFormat": "Client version",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "E",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.client.kex\"}[$__rate_interval]))",
+          "legendFormat": "Client KEX",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "F",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.command.success\"}[$__rate_interval]))",
+          "legendFormat": "Command success",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "G",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.command.failed\"}[$__rate_interval]))",
+          "legendFormat": "Command failed",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "H",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.login.success\"}[$__rate_interval]))",
+          "legendFormat": "Login success",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "I",
+          "expr": "sum(increase(cowrie_events_total{job=\"ssh-sentinel\",event=\"cowrie.session.file_download\"}[$__rate_interval]))",
+          "legendFormat": "File download",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Command input"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "yellow"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Session connect"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Session closed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Client version"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "light-blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Client KEX"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Command success"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Command failed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Login success"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "File download"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": 200,
       "type": "row",
       "title": "Device Governance — Hotspot / Virtual Networks / SSH",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 49,
         "w": 24,
         "h": 1
       },
@@ -501,7 +1280,7 @@
         "h": 5,
         "w": 8,
         "x": 0,
-        "y": 15
+        "y": 50
       },
       "datasource": {
         "type": "prometheus",
@@ -558,7 +1337,7 @@
         "h": 5,
         "w": 8,
         "x": 8,
-        "y": 15
+        "y": 50
       },
       "datasource": {
         "type": "prometheus",
@@ -607,7 +1386,7 @@
         "h": 5,
         "w": 8,
         "x": 16,
-        "y": 15
+        "y": 50
       },
       "datasource": {
         "type": "prometheus",
@@ -664,7 +1443,7 @@
         "h": 7,
         "w": 8,
         "x": 0,
-        "y": 20
+        "y": 55
       },
       "datasource": {
         "type": "prometheus",
@@ -717,7 +1496,7 @@
         "h": 7,
         "w": 8,
         "x": 8,
-        "y": 20
+        "y": 55
       },
       "datasource": {
         "type": "prometheus",
@@ -771,7 +1550,7 @@
         "h": 7,
         "w": 8,
         "x": 16,
-        "y": 20
+        "y": 55
       },
       "datasource": {
         "type": "prometheus",
@@ -823,7 +1602,7 @@
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 27
+        "y": 62
       },
       "datasource": {
         "type": "prometheus",
@@ -871,7 +1650,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 33,
+        "y": 68,
         "w": 24,
         "h": 1
       },
@@ -883,7 +1662,7 @@
       "title": "Configured DNS Resolvers",
       "gridPos": {
         "x": 0,
-        "y": 34,
+        "y": 69,
         "w": 6,
         "h": 5
       },
@@ -924,7 +1703,7 @@
       "title": "DNS Configuration Changes",
       "gridPos": {
         "x": 6,
-        "y": 34,
+        "y": 69,
         "w": 6,
         "h": 5
       },
@@ -965,7 +1744,7 @@
       "title": "DNS Collector Health",
       "gridPos": {
         "x": 12,
-        "y": 34,
+        "y": 69,
         "w": 6,
         "h": 5
       },
@@ -1006,7 +1785,7 @@
       "title": "Tailscale DNS Enabled",
       "gridPos": {
         "x": 18,
-        "y": 34,
+        "y": 69,
         "w": 6,
         "h": 5
       },
@@ -1047,7 +1826,7 @@
       "title": "Configured DNS Resolver Inventory",
       "gridPos": {
         "x": 0,
-        "y": 39,
+        "y": 74,
         "w": 24,
         "h": 9
       },
@@ -1082,7 +1861,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 48,
+        "y": 83,
         "w": 24,
         "h": 1
       },
@@ -1094,7 +1873,7 @@
       "title": "TCP Listening Endpoints",
       "gridPos": {
         "x": 0,
-        "y": 49,
+        "y": 84,
         "w": 6,
         "h": 5
       },
@@ -1135,7 +1914,7 @@
       "title": "UDP Listening Endpoints",
       "gridPos": {
         "x": 6,
-        "y": 49,
+        "y": 84,
         "w": 6,
         "h": 5
       },
@@ -1176,7 +1955,7 @@
       "title": "Wildcard-Bound Endpoints",
       "gridPos": {
         "x": 12,
-        "y": 49,
+        "y": 84,
         "w": 6,
         "h": 5
       },
@@ -1217,7 +1996,7 @@
       "title": "Port Collector Health",
       "gridPos": {
         "x": 18,
-        "y": 49,
+        "y": 84,
         "w": 6,
         "h": 5
       },
@@ -1258,7 +2037,7 @@
       "title": "Local Listening Sockets (Not External Exposure)",
       "gridPos": {
         "x": 0,
-        "y": 54,
+        "y": 89,
         "w": 24,
         "h": 9
       },
@@ -1293,7 +2072,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 63,
+        "y": 98,
         "w": 24,
         "h": 1
       },
@@ -1305,7 +2084,7 @@
       "title": "Tailscale Connected",
       "gridPos": {
         "x": 0,
-        "y": 64,
+        "y": 99,
         "w": 6,
         "h": 5
       },
@@ -1346,7 +2125,7 @@
       "title": "Known Peers",
       "gridPos": {
         "x": 6,
-        "y": 64,
+        "y": 99,
         "w": 6,
         "h": 5
       },
@@ -1387,7 +2166,7 @@
       "title": "Online Peers",
       "gridPos": {
         "x": 12,
-        "y": 64,
+        "y": 99,
         "w": 6,
         "h": 5
       },
@@ -1428,7 +2207,7 @@
       "title": "Exit Node Enabled",
       "gridPos": {
         "x": 18,
-        "y": 64,
+        "y": 99,
         "w": 6,
         "h": 5
       },
@@ -1469,7 +2248,7 @@
       "title": "Tailscale Collector Health",
       "gridPos": {
         "x": 0,
-        "y": 69,
+        "y": 104,
         "w": 6,
         "h": 5
       },
