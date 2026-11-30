@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+BASE="/run/sentinel-retention"
+LOG_DIR="$BASE/log/cowrie"
+TTY_DIR="$BASE/lib/cowrie/tty"
+DOWNLOAD_DIR="$BASE/lib/cowrie/downloads"
+LOG_RETENTION=30
+TTY_RETENTION=7
+DOWNLOAD_RETENTION=7
+echo "[SENTINEL] Retention started: $(date -Is)"
+for dir in "$LOG_DIR" "$TTY_DIR" "$DOWNLOAD_DIR"; do
+    if [[ ! -d "$dir" ]]; then
+        echo "[ERROR] Missing directory: $dir"
+        exit 1
+    fi
+done
+find "$LOG_DIR" -maxdepth 1 -type f -name 'cowrie.json.*' -mtime +"$LOG_RETENTION" -print -delete
+find "$TTY_DIR" -maxdepth 1 -type f ! -name '.*' -mtime +"$TTY_RETENTION" -print -delete
+find "$DOWNLOAD_DIR" -maxdepth 1 -type f ! -name '.*' -mtime +"$DOWNLOAD_RETENTION" -print -delete
+USAGE=$(df --output=pcent / | tail -1 | tr -dc '0-9')
+echo "[SENTINEL] Disk usage: ${USAGE}%"
+if (( USAGE >= 85 )); then
+    echo "[CRITICAL] Disk usage above critical threshold"
+elif (( USAGE >= 75 )); then
+    echo "[WARNING] Disk usage above warning threshold"
+fi
+du -sh "$BASE"
+echo "[SENTINEL] Retention completed: $(date -Is)"

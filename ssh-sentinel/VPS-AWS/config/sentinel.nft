@@ -1,0 +1,35 @@
+#!/usr/sbin/nft -f
+destroy table inet sentinel
+table inet sentinel {
+    chain input {
+        type filter hook input priority 10;
+        policy drop;
+        iifname "br-cowrie" ip saddr 172.30.66.10 tcp sport 2222 ct direction reply ct state established counter accept
+        iifname "br-cowrie" counter drop
+        iifname "lo" counter accept
+        ct state invalid counter drop
+        ct state established,related counter accept
+        ip protocol icmp counter accept
+        meta l4proto ipv6-icmp counter accept
+        iifname "ens5" udp sport 67 udp dport 68 counter accept
+        iifname "ens5" udp dport 41641 counter accept
+        iifname "tailscale0" ip saddr @ADMIN_IP@ tcp dport 2222 counter accept
+        iifname "tailscale0" ip saddr @ADMIN_IP@ tcp dport 9100 counter accept
+        limit rate 5/second burst 10 packets log prefix "[SENTINEL INPUT DROP] "
+        counter drop
+    }
+    chain forward {
+        type filter hook forward priority 10;
+        policy drop;
+        ct state invalid counter drop
+        iifname "ens5" oifname "br-cowrie" ip daddr 172.30.66.10 tcp dport 2222 ct status dnat ct direction original ct state new,established counter accept
+        iifname "br-cowrie" oifname "ens5" ip saddr 172.30.66.10 tcp sport 2222 ct direction reply ct state established counter accept
+        iifname "br-cowrie" limit rate 3/second burst 5 packets log prefix "[COWRIE EGRESS DROP] "
+        iifname "br-cowrie" counter drop
+        counter drop
+    }
+    chain output {
+        type filter hook output priority 10;
+        policy accept;
+    }
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=SSH Sentinel Disk Protection
+After=docker.service
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/sentinel-disk-guard
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

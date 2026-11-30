@@ -1,0 +1,9 @@
+.env
+*.pem
+*.key
+*.bak
+*.prom
+*.sqlite*
+*.log
+cowrie.json*
+__pycache__/

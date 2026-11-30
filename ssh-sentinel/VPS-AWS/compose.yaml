@@ -1,0 +1,40 @@
+services:
+  cowrie:
+    image: ${COWRIE_IMAGE:?Set pinned image digest}
+    container_name: cowrie
+    hostname: svr01
+    restart: unless-stopped
+    init: true
+    user: "999:999"
+    ports:
+      - "${VPS_PRIVATE_IP:?Set private IPv4}:22:2222/tcp"
+    networks:
+      cowrie-net:
+        ipv4_address: 172.30.66.10
+    environment:
+      COWRIE_TELNET_ENABLED: "no"
+      COWRIE_SSH_ENABLED: "yes"
+    dns:
+      - 127.0.0.1
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 1.0
+    mem_limit: 512m
+    memswap_limit: 512m
+    pids_limit: 128
+    volumes:
+      - cowrie-etc:/cowrie/cowrie-git/etc
+      - cowrie-var:/cowrie/cowrie-git/var
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+networks:
+  cowrie-net:
+    external: true
+volumes:
+  cowrie-etc:
+  cowrie-var:

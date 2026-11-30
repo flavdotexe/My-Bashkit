@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+WARNING=75
+CRITICAL=85
+USAGE=$(df --output=pcent / | tail -1 | tr -dc '0-9')
+echo "[DISK GUARD] Disk usage: ${USAGE}%"
+if (( USAGE >= CRITICAL )); then
+    echo "[CRITICAL] Storage threshold exceeded"
+    if [[ "$(docker inspect --format '{{.State.Running}}' cowrie)" == "true" ]]; then
+        docker stop --timeout 10 cowrie
+        echo "[CRITICAL] Cowrie stopped to protect host"
+    fi
+elif (( USAGE >= WARNING )); then
+    echo "[WARNING] Storage threshold exceeded"
+else
+    echo "[OK] Storage usage normal"
+fi
